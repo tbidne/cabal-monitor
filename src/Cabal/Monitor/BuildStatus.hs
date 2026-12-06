@@ -61,6 +61,9 @@ import GHC.Natural (Natural)
 import Data.ByteString.Char8 qualified as C8
 #endif
 
+-- $setup
+-- >>> :set -XOverloadedStrings
+
 -- | Package.
 newtype Package = MkPackage {unPackage :: ByteString}
   deriving stock (Eq, Generic, Ord, Show)

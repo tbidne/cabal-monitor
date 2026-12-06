@@ -3,8 +3,8 @@ name:               cabal-monitor
 version:            0.1
 license:            MIT
 license-file:       LICENSE
-tested-with:        GHC ==9.10.2 || ==9.12.2
-copyright:          2025 Thomas Bidne
+tested-with:        GHC ==9.10 || ==9.12 || ==9.14
+copyright:          2025-2027 Thomas Bidne
 author:             Thomas Bidne
 maintainer:         tbidne@protonmail.com
 homepage:           https://github.com/tbidne/cabal-monitor/
@@ -69,13 +69,13 @@ library
     Cabal.Monitor.Process
 
   build-depends:
-    , base                  >=4.14.0.0 && <4.22
+    , base                  >=4.14.0.0 && <4.23
     , bytestring            >=0.10.12  && <0.13
     , concurrent-effectful  ^>=0.1
     , concurrent-output     ^>=1.10.7
     , containers            >=0.6.3.1  && <0.9
     , deepseq               >=1.4.6.0  && <1.6
-    , effectful             >=2.5.0.0  && <2.7
+    , effectful             >=2.5.0.0  && <2.8
     , effectful-utils       ^>=0.1
     , exception-utils       ^>=0.1
     , fs-effectful          ^>=0.1
@@ -86,10 +86,10 @@ library
     , optparse-effectful    ^>=0.1
     , os-string             ^>=2.0.0
     , relative-time         ^>=0.1
-    , template-haskell      >=2.17.0.0 && <2.24
+    , template-haskell      >=2.17.0.0 && <2.25
     , terminal-effectful    ^>=0.1
     , text                  >=1.2.3.2  && <2.2
-    , time                  >=1.9.3    && <1.16
+    , time                  >=1.9.3    && <1.17
     , toml-reader           >=0.2.0.0  && <0.4
 
   hs-source-dirs:  src
@@ -170,8 +170,8 @@ benchmark benchmarks
     , effectful
     , fs-effectful
     , fs-utils
-    , tasty-bench         >=0.3  && <0.5
-    , template-haskell    >=2.21 && <2.24
+    , tasty-bench         >=0.3 && <0.6
+    , template-haskell
     , terminal-effectful
 
   hs-source-dirs: bench

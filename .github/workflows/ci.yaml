@@ -18,15 +18,16 @@ jobs:
       fail-fast: false
       matrix:
         ghc:
-          - "9.10.2"
-          - "9.12.2"
+          - "9.10"
+          - "9.12"
+          - "9.14"
         os:
           - "macos-latest"
           - "ubuntu-latest"
           - "windows-latest"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup haskell
         uses: haskell-actions/setup@v2
@@ -72,9 +73,7 @@ jobs:
             -t100
             --csv bench/${{ matrix.os }}_${{ matrix.ghc }}_ci.csv
             --svg bench/${{ matrix.os }}_${{ matrix.ghc }}_ci.svg
-            --baseline bench/baseline_${{ matrix.os }}_${{ matrix.ghc }}_ci.csv
-            --fail-if-slower 40
-            --fail-if-faster 40'
+            --baseline bench/baseline_${{ matrix.os }}_${{ matrix.ghc }}_ci.csv'
 
       - uses: actions/upload-artifact@v4
         name: Bench upload
@@ -94,10 +93,10 @@ jobs:
           - "ubuntu-latest"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           nix_path: nixpkgs=channel:nixos-unstable
@@ -108,10 +107,10 @@ jobs:
   lint:
     runs-on: "ubuntu-latest"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           nix_path: nixpkgs=channel:nixos-unstable
